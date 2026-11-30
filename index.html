@@ -2003,6 +2003,14 @@ function deOrigemComodato(d){ return !!(d && d.origem && d.origem.app==='comodat
 function deOrigemCredito(d){ return !!(d && d.origem && d.origem.app==='comercial'
   && (d.modelo==='credito' || d.tipo==='Crédito de cliente') && d.origem.clienteId); }
 function decideCredito(){ return ehFinanceiro || ehAdmin; }
+/* abre a foto da nota em tamanho grande */
+window.verFoto=function(src){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out';
+  d.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:10px">';
+  d.onclick=function(){ d.remove(); };
+  document.body.appendChild(d);
+};
 function credResumo(d){
   var c=d.cliente||{};
   return '<div class="card" style="margin-bottom:12px">'
@@ -2015,7 +2023,12 @@ function credResumo(d){
     + '</div>'
     + '<div class="doc-meta" style="margin-top:8px">Pedido: '
     + (num(d.limitePedido)>0?'limite '+fmtR$(d.limitePedido):'limite não informado')
-    + (num(d.prazoPedido)>0?' · prazo '+num(d.prazoPedido)+' dias':'')+'</div></div>';
+    + (num(d.prazoPedido)>0?' · prazo '+num(d.prazoPedido)+' dias':'')+'</div>'
+    + ((d.fotos||[]).length ? '<div style="margin-top:10px"><div class="mini" style="margin-bottom:6px">Notas fiscais enviadas pelo comercial — toque para ampliar</div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + d.fotos.map(function(f){ return '<img src="'+f+'" style="width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:zoom-in" onclick="verFoto(this.src)">'; }).join('')
+        + '</div></div>' : '')
+    + '</div>';
 }
 window.autorizarCredito=function(id){
   var d=docs.filter(function(x){ return x.firestoreId===id; })[0];
