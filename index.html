@@ -2006,10 +2006,38 @@ function decideCredito(){ return ehFinanceiro || ehAdmin; }
 /* abre a foto da nota em tamanho grande */
 window.verFoto=function(src){
   var d=document.createElement('div');
-  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out';
-  d.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:10px">';
-  d.onclick=function(){ d.remove(); };
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px';
+  d.innerHTML='<img src="'+src+'" style="max-width:100%;max-height:100%;border-radius:10px;transform-origin:center;touch-action:none;transition:transform .08s linear">'
+    +'<div style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;'
+    +'background:rgba(22,23,27,.92);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:6px 8px">'
+    +'<button data-z="-" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font:700 17px sans-serif;cursor:pointer">−</button>'
+    +'<span id="vf-n" style="color:#cfd0d4;font:600 12.5px sans-serif;min-width:46px;text-align:center">100%</span>'
+    +'<button data-z="+" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font:700 17px sans-serif;cursor:pointer">+</button>'
+    +'<button data-z="x" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font:700 17px sans-serif;cursor:pointer">✕</button></div>';
   document.body.appendChild(d);
+  var img=d.querySelector('img'), e=1, px=0, py=0, arr=false, ax=0, ay=0, d0=0, e0=1;
+  function pinta(){ img.style.transform='translate('+px+'px,'+py+'px) scale('+e+')';
+    img.style.cursor=e>1?'grab':'zoom-out'; d.querySelector('#vf-n').textContent=Math.round(e*100)+'%'; }
+  function muda(n){ n=Math.min(6,Math.max(1,n)); if(n===1){ px=0; py=0; } e=n; pinta(); }
+  d.addEventListener('click', function(ev){
+    var b=ev.target.closest('button');
+    if(b){ var v=b.getAttribute('data-z'); if(v==='+') muda(e*1.5); else if(v==='-') muda(e/1.5); else d.remove(); return; }
+    if(ev.target===d && e===1) d.remove();
+  });
+  img.addEventListener('dblclick', function(){ muda(e>1?1:2.5); });
+  d.addEventListener('wheel', function(ev){ ev.preventDefault(); muda(e*(ev.deltaY<0?1.2:1/1.2)); }, { passive:false });
+  img.addEventListener('mousedown', function(ev){ if(e<=1) return; arr=true; ax=ev.clientX-px; ay=ev.clientY-py; ev.preventDefault(); });
+  window.addEventListener('mousemove', function(ev){ if(arr){ px=ev.clientX-ax; py=ev.clientY-ay; pinta(); } });
+  window.addEventListener('mouseup', function(){ arr=false; });
+  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+  img.addEventListener('touchstart', function(ev){
+    if(ev.touches.length===2){ d0=dist(ev.touches); e0=e; }
+    else if(ev.touches.length===1 && e>1){ arr=true; ax=ev.touches[0].clientX-px; ay=ev.touches[0].clientY-py; } }, { passive:true });
+  img.addEventListener('touchmove', function(ev){
+    if(ev.touches.length===2){ ev.preventDefault(); muda(e0*(dist(ev.touches)/(d0||1))); }
+    else if(arr && ev.touches.length===1){ ev.preventDefault(); px=ev.touches[0].clientX-ax; py=ev.touches[0].clientY-ay; pinta(); } }, { passive:false });
+  img.addEventListener('touchend', function(){ arr=false; });
+  pinta();
 };
 function credResumo(d){
   var c=d.cliente||{};
