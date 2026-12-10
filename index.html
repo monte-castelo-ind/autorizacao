@@ -579,6 +579,31 @@ td{padding:9px;border-bottom:1px solid var(--border)}
 
 /* ---- impressão ---- */
 #imp{display:none}
+
+/* ===== movimentações de pessoal (RH) ===== */
+.mv-aviso{font-size:12px;color:var(--muted);margin:-2px 0 12px}
+.mv-dif{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+.mv-dif.neg{color:var(--red)}
+.mv-mot{font-size:12px;color:var(--blue);margin-top:5px}
+.mv-mot.neg{color:var(--red)}
+.mv-sec{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--primary);margin:6px 0 8px}
+.mv-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.mv-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+.mv-form input,.mv-form select,.mv-form textarea{width:100%}
+.mv-form textarea{min-height:64px}
+.mv-calc{font-size:13px;color:var(--muted);background:var(--card-2);border-radius:10px;padding:8px 12px;margin:-4px 0 13px}
+.mv-calc b{color:var(--text);font-family:'JetBrains Mono',monospace}
+.mv-ficha{width:100%;border-collapse:collapse;font-size:13px}
+.mv-ficha th,.mv-ficha td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+.mv-ficha thead th{background:var(--card-2);font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.mv-ficha tbody th{color:var(--muted);font-weight:600;width:34%}
+.mv-ficha td.mv-esq{white-space:pre-wrap}
+.mv-ficha .mv-c-azul{background:rgba(80,140,240,.10)}
+.mv-ficha .mv-c-amar{background:rgba(245,176,19,.10)}
+.mv-ficha .mv-c-verde{background:rgba(28,196,126,.10)}
+.mv-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:300;font-size:13.5px}
+.fab.fab-off{display:none!important}
+@media(max-width:600px){ .mv-g2,.mv-g3{grid-template-columns:1fr} .mv-ficha{font-size:12px} }
 @media print{
   @page{ size:A4 portrait; margin:13mm 12mm }
   /* display:none e não visibility:hidden — invisível continua ocupando
@@ -623,6 +648,42 @@ td{padding:9px;border-bottom:1px solid var(--border)}
                   font-size:8px; color:#666; display:flex; justify-content:space-between; gap:14px }
   #imp .p-cod{ font-family:'Courier New', monospace; font-size:12px; font-weight:bold; color:#000;
                border:1.5px solid #000; padding:3px 9px; letter-spacing:1.5px }
+
+  /* ---- ficha de movimentação (modelo da planilha do RH) ---- */
+  #imp .mvp-ficha{font-family:Arial, sans-serif; color:#000}
+  #imp .mvp-tit{background:#1f3864; color:#fff; text-align:center; padding:8px 6px 6px; border:1px solid #000}
+  #imp .mvp-tit b{display:block; font-size:14px; letter-spacing:.6px}
+  #imp .mvp-tit span{display:block; font-size:9.5px; margin-top:2px; font-style:italic}
+  #imp .mvp-tab{width:100%; border-collapse:collapse; font-size:10.5px}
+  #imp .mvp-tab th, #imp .mvp-tab td{border:1px solid #000; padding:4px 7px; text-align:left; vertical-align:top}
+  #imp .mvp-tab thead th{background:#4472c4; color:#fff; text-align:center; font-size:10px; letter-spacing:.4px}
+  #imp .mvp-tab tbody th{background:#e7e6e6; width:31%; font-weight:bold; color:#000; text-transform:none; letter-spacing:0; font-size:10.5px}
+  #imp .mvp-tab td{width:34.5%}
+  #imp .mvp-tab td.mv-esq{white-space:pre-wrap; min-height:30px; height:34px}
+  #imp .mvp-tab .mv-emp td{font-size:11.5px}
+  #imp .mvp-tab .mv-c-azul{background:#ddebf7}
+  #imp .mvp-tab .mv-c-amar{background:#fff2cc}
+  #imp .mvp-tab .mv-c-verde{background:#e2efda}
+  #imp .mvp-ap{background:#1f3864; color:#fff; font-weight:bold; text-align:center; padding:5px; margin-top:12px; font-size:11px; letter-spacing:.6px; border:1px solid #000}
+  #imp .mvp-tab2 td{width:auto}
+  #imp .mvp-alto{height:30px}
+  #imp .mvp-firma{display:block; font-family:'Mrs Saint Delafield', cursive; font-size:34px; line-height:.95; color:#14213d; white-space:nowrap}
+  #imp .mvp-nome{display:block; font-size:9.5px; color:#333; border-top:1px solid #000; padding-top:2px; margin-top:2px}
+  /* ---- carta de reconhecimento (modelo do RH) ---- */
+  #imp .mvc{font-family:'Arial Narrow', 'Liberation Sans Narrow', Arial, sans-serif; color:#002060; font-size:10.3pt; line-height:1.32}
+  #imp .mvc p{margin:0 0 5.5px; text-align:justify}
+  #imp .mvc-a{color:#002060}
+  #imp .mvc-topo{display:block; width:100%; height:auto; max-height:52mm; object-fit:contain; margin:0 0 8px}
+  #imp .mvc-tit{text-align:center; font-weight:bold; font-size:13pt; margin:2px 0 10px; letter-spacing:.3px}
+  #imp .mvc-ass{width:250px; margin:12px 0 4px; text-align:center; break-inside:avoid; page-break-inside:avoid}
+  #imp .mvc-firma{font-family:'Mrs Saint Delafield', cursive; font-size:40px; line-height:.95; color:#14213d; white-space:nowrap}
+  #imp .mvc-linha{border-top:1.2px solid #002060; margin:0 0 4px}
+  #imp .mvc-nome{font-weight:bold; font-size:10.5pt}
+  #imp .mvc-cargo{font-size:8.5pt; letter-spacing:.5px; text-transform:uppercase}
+  #imp .mvc-mc{margin-top:6px}
+  #imp .mvc-logos{display:flex; justify-content:center; align-items:center; gap:30px; margin-top:2px}
+  #imp .mvc-logos img{height:20mm; width:auto}
+  #imp .mvc .p-rodape{margin-top:8px}
 
   /* ---- folha Autorização de Compra (mesmo modelo do app de peças) ---- */
   #imp .au-cab{ display:flex; justify-content:space-between; align-items:center;
@@ -702,6 +763,7 @@ td{padding:9px;border-bottom:1px solid var(--border)}
     <button class="navbtn on" data-p="meus" onclick="nav('meus')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="lbl lab-d">Minhas solicitações</span><span class="lab-m">Minhas</span></button>
     <button class="navbtn aprova-only" data-p="fila" onclick="nav('fila')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="lbl lab-d">Para assinar</span><span class="lab-m">Assinar</span><span class="nav-badge" id="nav-badge" hidden></span></button>
     <button class="navbtn cred-only" data-p="credito" onclick="nav('credito')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg></span><span class="lbl lab-d">Crédito de clientes</span><span class="lab-m">Crédito</span><span class="nav-badge" id="nav-badge-cred" hidden></span></button>
+    <button class="navbtn mov-only so-desk" data-p="movs" onclick="nav('movs')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg></span><span class="lbl lab-d">Movimentações RH</span><span class="lab-m">Pessoal</span><span class="nav-badge" id="nav-badge-mov" hidden></span></button>
     <button class="navbtn fin-only" data-p="todas" onclick="nav('todas')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg></span><span class="lbl lab-d">Todas</span><span class="lab-m">Todas</span></button>
     <button class="navbtn fin-only" data-p="verificar" onclick="nav('verificar')"><span class="side-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></span><span class="lbl lab-d">Verificar código</span><span class="lab-m">Verificar</span></button>
     <div class="side-sec lbl">Ajuda</div>
@@ -806,6 +868,16 @@ td{padding:9px;border-bottom:1px solid var(--border)}
       </div>
     </div>
 
+    <div class="page" id="page-movs">
+      <div class="tools">
+        <input type="text" id="b-movs" autocomplete="off" placeholder="Buscar por nome, cargo, setor ou código" oninput="render()" style="flex:1 1 220px;min-width:0">
+        <select id="f-movs" onchange="render()" style="min-width:150px"><option value="">Todas</option><option value="pendente">Pendentes</option><option value="aprovado">Assinadas</option><option value="devolvido">Devolvidas</option><option value="recusado">Recusadas</option><option value="cancelado">Canceladas</option></select>
+        <button class="btn btn-sm" id="bt-novamov" onclick="abrirMov()" style="display:none">+ Nova movimentação</button>
+      </div>
+      <div class="mv-aviso">Só o RH e a diretoria veem esta tela. Assinada, a ficha e a carta de reconhecimento saem prontas, com a assinatura de quem aprovou e o código.</div>
+      <div id="s-movs"></div>
+    </div>
+
     <div class="page" id="page-tipos">
       <div class="tools"><button class="btn btn-sm" onclick="abrirTipo()">+ Tipo</button></div>
       <div id="s-tipos"></div>
@@ -843,6 +915,9 @@ var LOGO_MC='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcwAAACbCAYAAADvJ6t9A
 
 var pagina='meus', sessaoEmail='', sessaoNome='', meuSetor='';
 var ehAdmin=false, podeAprovar=false, ehFinanceiro=false, ativo=false;
+/* veTodas: lê todas as autorizações (Todas e Verificar código). Vem do financeiro, do admin
+   ou da chave assVeTodas (só consulta: não assina, não confirma Pix, não dá baixa, não decide crédito). */
+var veTodas=false;
 var docs=[], tipos=[];
 
 const TITLES={
@@ -852,6 +927,7 @@ const TITLES={
   todas:['Todas as autorizações','Histórico completo, para conferência'],
   verificar:['Verificar código','Confira um documento impresso'],
   tipos:['Tipos de documento','O que pode ser solicitado'],
+  movs:['Movimentações de pessoal','Ficha e carta de reconhecimento do RH, assinadas pela diretoria'],
   guia:['Guia do app','Passo a passo do app de Autorizações']
 };
 
@@ -920,7 +996,13 @@ window.som=function(){
 };
 
 var TITULO_BASE='Autorizações · Monte Castelo';
+var _ultN=0;
 function tituloAba(n){
+  _ultN=n||0;
+  /* movimentações de pessoal: diretoria conta as pendentes; RH conta as devolvidas */
+  var nm=podeAprovar ? movPend().length : (ehRH ? movs.filter(function(m){ return m.status==='devolvido'; }).length : 0);
+  var bm=document.getElementById('nav-badge-mov'); if(bm){ bm.textContent=nm>99?'99+':String(nm); bm.hidden=!(nm>0); }
+  n=(n||0)+nm;
   document.title = (n>0 ? '('+n+') ' : '') + TITULO_BASE;
   var b=document.getElementById('nav-badge');
   if(b){ b.textContent = n>99 ? '99+' : String(n); b.hidden = !(n>0 && podeAprovar); }
@@ -995,9 +1077,10 @@ window.fecharModal=function(){ document.getElementById('modal-host').innerHTML='
 window.nav=function(p){
   if(p==='fila' && !podeAprovar) p='meus';
   if(p==='credito' && !(ehFinanceiro||ehAdmin)) p='meus';
-  if(p==='todas' && !ehFinanceiro && !ehAdmin) p='meus';
-  if(p==='verificar' && !ehFinanceiro && !ehAdmin) p='meus';
+  if(p==='todas' && !veTodas) p='meus';
+  if(p==='verificar' && !veTodas) p='meus';
   if(p==='tipos' && !ehAdmin) p='meus';
+  if(p==='movs' && !podeVerMovs()) p='meus';
   if(pagina!==p){ _limite=LOTE; fecharFiltroCol(); }
   pagina=p;
   document.querySelectorAll('.navbtn').forEach(function(b){
@@ -1033,7 +1116,7 @@ function pinPadrao(){ return window.innerWidth>1400; }
     if(w===null) togglePin(pinPadrao(), true); });
 })();
 /* a tela inicial é a fila de quem assina; para os demais, as próprias solicitações */
-function paginaInicial(){ return podeAprovar?'fila':'meus'; }
+function paginaInicial(){ return podeAprovar?'fila':(ehRH?'movs':'meus'); }
 window.paginaInicial=paginaInicial;
 var _ultimaLeitura=null;
 function saudacao(){
@@ -1050,6 +1133,7 @@ var ICO={
   todas:'<path d="M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/>',
   verificar:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4"/>',
   minhas:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  pessoal:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/>',
   lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   apps:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
   sair:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>'
@@ -1059,10 +1143,11 @@ function renderHome(){
   var card=document.getElementById('ac-card'); if(!card) return;
   var b='<button class="ac-b p" onclick="abrirNovo()"><i>'+svg('novo',23)+'</i>Nova</button>';
   if(podeAprovar) b+='<button class="ac-b" onclick="nav(\'fila\')"><i>'+svg('assinar')+'</i>Assinar</button>';
-  if(ehFinanceiro||ehAdmin) b+='<button class="ac-b" onclick="nav(\'credito\')"><i>'+svg('todas')+'</i>Crédito</button>'
-                              +'<button class="ac-b" onclick="nav(\'todas\')"><i>'+svg('todas')+'</i>Todas</button>'
-                              +'<button class="ac-b" onclick="nav(\'verificar\')"><i>'+svg('verificar')+'</i>Verificar</button>';
-  else b+='<button class="ac-b" onclick="nav(\'meus\')"><i>'+svg('minhas')+'</i>Minhas</button>';
+  if(podeVerMovs()) b+='<button class="ac-b" onclick="nav(\'movs\')"><i>'+svg('pessoal')+'</i>Pessoal</button>';
+  if(ehFinanceiro||ehAdmin) b+='<button class="ac-b" onclick="nav(\'credito\')"><i>'+svg('todas')+'</i>Crédito</button>';
+  if(veTodas) b+='<button class="ac-b" onclick="nav(\'todas\')"><i>'+svg('todas')+'</i>Todas</button>'
+               +'<button class="ac-b" onclick="nav(\'verificar\')"><i>'+svg('verificar')+'</i>Verificar</button>';
+  if(!(ehFinanceiro||ehAdmin)) b+='<button class="ac-b" onclick="nav(\'meus\')"><i>'+svg('minhas')+'</i>Minhas</button>';
   card.innerHTML=b;
   var meus=docs.filter(function(d){ return d.criadoPor===sessaoEmail && dentroDaJanela(d); });
   var pend=meus.filter(function(d){ return (d.status||'pendente')==='pendente'; }).length;
@@ -1097,6 +1182,11 @@ function diagnosticos(){
   }
   var dev=docs.filter(function(d){ return d.criadoPor===sessaoEmail && podeReenviar(d); });
   if(dev.length) L.push({sev:'warn', titulo:dev.length+' devolvida'+(dev.length>1?'s':'')+' para você corrigir', sub:'A diretoria pediu ajuste', ir:function(){ nav('meus'); }});
+  if(podeAprovar && movPend().length){ var mp=movPend().length;
+    L.push({sev:'warn', titulo:mp+' movimentaç'+(mp>1?'ões':'ão')+' de pessoal para assinar', sub:'Fichas do RH; assinada, a carta sai junto', ir:function(){ nav('fila'); }}); }
+  if(ehRH && !podeAprovar){ var md=movs.filter(function(m){ return m.status==='devolvido'; }).length;
+    if(md) L.push({sev:'warn', titulo:md+' movimentaç'+(md>1?'ões':'ão')+' devolvida'+(md>1?'s':'')+' para corrigir', sub:'A diretoria pediu ajuste na ficha', ir:function(){ nav('movs'); var f=document.getElementById('f-movs'); if(f){ f.value='devolvido'; render(); } }}); }
+  if(erroMovs) L.unshift({sev:'bad', titulo:'Movimentações de pessoal não carregaram', sub:erroMovs, ir:function(){ nav(podeVerMovs()?'movs':paginaInicial()); }});
   if(erroLista) L.unshift({sev:'bad', titulo:'A lista não carregou', sub:erroLista, ir:function(){ nav(paginaInicial()); }});
   if(erroTipos) L.unshift({sev:'bad', titulo:'Tipos de documento não carregaram', sub:erroTipos+' Sem eles não dá para abrir solicitação nova.', ir:function(){ nav(paginaInicial()); }});
   return L;
@@ -2569,8 +2659,18 @@ window.verificar=function(){
   var c=String((document.getElementById('ver-cod')||{}).value||'').trim().toUpperCase();
   var r=document.getElementById('ver-res');
   if(!c){ r.innerHTML=''; return; }
+  if(c.indexOf('RH-')===0){
+    if(!podeVerMovs()){ r.innerHTML='<div class="alert a-info">Códigos RH são de movimentação de pessoal: só o RH e a diretoria conferem. Encaminhe o código para eles.</div>'; return; }
+    var m=movs.filter(function(x){ return String(x.codigo||'').toUpperCase()===c; })[0];
+    if(!m){ r.innerHTML='<div class="alert a-warn">▲ Nenhuma movimentação com este código. Confira a digitação; se estiver certa, o documento não foi emitido por este sistema.</div>'; return; }
+    r.innerHTML='<div class="alert a-ok">✓ Movimentação autêntica.</div><div class="card"><div class="doc-tit">'+esc(m.empregado||'')+'</div>'
+      + '<div class="doc-desc">'+esc(m.tipoMov||'')+(movResumo(m)?' · '+movResumo(m):'')+'</div>'
+      + (movSalFinal(m)>0?'<div class="doc-val">'+fmtR$(movSalFinal(m))+'</div>':'')
+      + '<div class="doc-meta">A partir de '+esc(dataCurta(m.dataPrevista))+'<br>Assinada por '+esc(m.aprovadoNome||m.aprovadoPor||'')+' em '+esc(dataBR(m.aprovadoEm))+' às '+esc(horaBR(m.aprovadoEm))+'</div></div>';
+    return;
+  }
   var d=docs.filter(function(x){ return String(x.codigo||'').toUpperCase()===c; })[0];
-  if(!d && !(ehAdmin||ehFinanceiro)){
+  if(!d && !veTodas){
     r.innerHTML='<div class="alert a-info">A conferência por código é feita pela diretoria '
       + 'ou pelo financeiro — eles leem todos os documentos. Encaminhe o código para eles.</div>';
     return;
@@ -2958,13 +3058,329 @@ window.aplicaFiltroCol=function(){
 document.addEventListener('click', function(e){ var p=document.getElementById('colpop'); if(p && p.classList.contains('on') && !p.contains(e.target)) fecharFiltroCol(); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') fecharFiltroCol(); });
 
+/* ===== MOVIMENTAÇÃO DE PESSOAL (RH) · dez/2026 =====
+   A Karine (RH) preenche a ficha de movimentação (a mesma planilha "De → Para"
+   que era impressa) e a diretoria assina aqui. Assinada, saem prontas a FICHA e a
+   CARTA de reconhecimento, as duas com a assinatura de quem aprovou e o código de
+   verificação (RH-AAMM-XXXX). A carta puxa nome, data, cargo, setor e salário da
+   ficha aprovada; o texto se adapta ao que mudou.
+   Fica numa coleção À PARTE (rhMovimentacoes): tem salário, então só RH (chave
+   rhMov) e quem assina leem. O financeiro, que lê todas as autorizações, não vê.
+   Na assinatura o diretor só assina, devolve ou recusa: o salário não muda ali
+   (decisão do João); valor errado volta para o RH corrigir. */
+var movs=[], erroMovs='', ehRH=false, _movOuvindo=false;
+var MOV_TIPOS=['Promoção','Mudança de função','Transferência de setor','Aumento por mérito','Enquadramento salarial','Outro'];
+function podeVerMovs(){ return ehRH || podeAprovar; }
+function ouvirMovs(){
+  if(_movOuvindo || !podeVerMovs()) return; _movOuvindo=true;
+  onSnapshot(query(collection(dbC,'rhMovimentacoes'), orderBy('criadoEm','desc'), limit(300)),
+    function(s){ erroMovs=''; movs=s.docs.map(function(x){ return Object.assign({firestoreId:x.id}, x.data()); }); tituloAba(_ultN); render(); },
+    function(e){ console.error('rhMovimentacoes:',e);
+      erroMovs=(e.code==='permission-denied')
+        ? 'Sem permissão para ler as movimentações de pessoal (regra rhMovimentacoes publicada no Firestore?).'
+        : ('As movimentações de pessoal não carregaram ('+(e.code||e.message)+').');
+      movs=[]; render(); });
+}
+function movPend(){ return movs.filter(function(m){ return (m.status||'pendente')==='pendente'; }); }
+function movSalFinal(m){ return (m.dissidio && num(m.salarioDissidio)>0) ? num(m.salarioDissidio) : num(m.salarioPara); }
+function movDif(m){ var a=num(m.salarioDe), b=movSalFinal(m); return (a>0&&b>0&&Math.abs(b-a)>=0.005) ? { r:b-a, p:(b/a-1)*100 } : null; }
+function _d10(iso){ return iso ? String(iso).slice(0,10) : ''; }
+function dataCurta(iso){ var s=_d10(iso); if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return iso?dataBR(iso):'—'; var p=s.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function novoCodigoRH(){
+  var d=new Date(), ym=String(d.getFullYear()).slice(2)+_z(d.getMonth()+1), chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s='';
+  for(var i=0;i<4;i++) s+=chars.charAt(Math.floor(Math.random()*chars.length));
+  var c='RH-'+ym+'-'+s;
+  return movs.some(function(x){ return x.codigo===c; }) ? novoCodigoRH() : c;
+}
+function movResumo(m){
+  var t=[];
+  if(m.setorPara && m.setorPara!==m.setorDe) t.push(esc(m.setorDe||'—')+' → '+esc(m.setorPara));
+  if(m.cargoPara && m.cargoPara!==m.cargoDe) t.push(esc(m.cargoDe||'—')+' → '+esc(m.cargoPara));
+  return t.join(' · ');
+}
+function movCard(m){
+  var st=m.status||'pendente', id=esc(m.firestoreId), dif=movDif(m), l2=esc(m.tipoMov||'');
+  if(movResumo(m)) l2+=(l2?' · ':'')+movResumo(m);
+  if(st==='aprovado') l2+=(l2?' · ':'')+'<span class="doc-cod">'+esc(m.codigo||'')+'</span> assinada '+esc(dataBR(m.aprovadoEm));
+  var h='<div class="doc doc-'+st+' mv-card" onclick="if(!event.target.closest(\'button\'))verMov(\''+id+'\')">'
+    + '<div class="doc-main">'
+    +   '<div class="doc-l1"><span class="doc-tit">'+esc(m.empregado||'—')+'</span><span class="doc-st st-'+st+'">'+esc(ROT_ST[st]||st)+'</span></div>'
+    +   (l2?'<div class="doc-l2">'+l2+'</div>':'')
+    +   '<div class="doc-tags"><span class="tag tag-origem">Movimentação de pessoal</span>'
+    +     '<span class="tag">a partir de '+esc(dataCurta(m.dataPrevista))+'</span>'
+    +     '<span class="tag">'+esc(m.criadoNome||m.criadoPor||'')+'</span>'
+    +     '<span class="tag">pedido '+esc(dataBR(m.criadoEm))+'</span></div>'
+    +   (st==='devolvido'&&m.motivoDevolucao?'<div class="mv-mot">↩ Devolvida: '+esc(m.motivoDevolucao)+'</div>':'')
+    +   (st==='recusado'&&m.motivoRecusa?'<div class="mv-mot neg">Recusada: '+esc(m.motivoRecusa)+'</div>':'')
+    + '</div>'
+    + '<div class="doc-dir">'+(movSalFinal(m)>0?'<div class="doc-val">'+fmtR$(movSalFinal(m))+'</div>':'<div class="doc-val doc-val0">—</div>')
+    +   (dif?'<div class="mv-dif'+(dif.r<0?' neg':'')+'">'+(dif.r>=0?'+':'')+dif.p.toFixed(1).replace('.',',')+'%</div>':'')+'</div>'
+    + '<div class="doc-btns">'+movAcoes(m)+'<button class="btn btn-sm btn-ghost b-det" onclick="verMov(\''+id+'\')">Ver detalhes</button></div>'
+    + '</div>';
+  return h;
+}
+function movAcoes(m){
+  var st=m.status||'pendente', id=esc(m.firestoreId), h='';
+  if(st==='pendente' && podeAprovar) h+='<button class="btn btn-sm" onclick="assinarMov(\''+id+'\')">Assinar</button>'
+    +'<button class="btn btn-sm btn-ghost b-ico" title="Devolver para o RH corrigir" onclick="devolverMov(\''+id+'\')">↩</button>'
+    +'<button class="btn btn-sm btn-ghost b-ico" title="Recusar" onclick="recusarMov(\''+id+'\')">✕</button>';
+  if(st==='aprovado') h+='<button class="btn btn-sm btn-ghost" onclick="imprimirMov(\''+id+'\',\'ficha\')">⎙ Ficha</button>'
+    +'<button class="btn btn-sm" onclick="imprimirMov(\''+id+'\',\'carta\')">⎙ Carta</button>';
+  if(st==='devolvido' && ehRH) h+='<button class="btn btn-sm" onclick="abrirMov(\''+id+'\')">✎ Corrigir e reenviar</button>';
+  if((st==='pendente'||st==='devolvido') && ehRH && !podeAprovar) h+='<button class="btn btn-sm btn-ghost b-ico" title="Cancelar o pedido" onclick="cancelarMov(\''+id+'\')">⊘</button>';
+  return h;
+}
+function renderMovs(){
+  var box=document.getElementById('s-movs'); if(!box) return;
+  var f=(document.getElementById('f-movs')||{}).value||'', q=semAc((document.getElementById('b-movs')||{}).value||'');
+  var l=movs.filter(function(m){ if(f && (m.status||'pendente')!==f) return false;
+    if(q){ var t=semAc([m.empregado,m.setorDe,m.setorPara,m.cargoDe,m.cargoPara,m.tipoMov,m.codigo,m.criadoNome,m.justificativa].join(' '));
+      var ws=q.split(/\s+/).filter(Boolean); for(var i=0;i<ws.length;i++) if(t.indexOf(ws[i])<0) return false; }
+    return true; });
+  var bt=document.getElementById('bt-novamov'); if(bt) bt.style.display=ehRH?'':'none';
+  box.innerHTML=(erroMovs?'<div class="alert a-warn">▲ '+esc(erroMovs)+'</div>':'')
+    + (l.length ? l.map(movCard).join('') : '<div class="card empty">'+(movs.length?'Nada com esse filtro.':'Nenhuma movimentação ainda.'+(ehRH?' Use “+ Nova movimentação”.':''))+'</div>');
+}
+function filaMovs(){
+  if(!podeAprovar) return '';
+  var p=movPend(); if(!p.length) return '';
+  return '<div class="sect">Movimentações de pessoal para assinar</div>'+p.map(movCard).join('')+'<div class="sect">Autorizações</div>';
+}
+
+/* ---- formulário do RH (a mesma ficha da planilha) ---- */
+function _v(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+function _n(id){ var v=_v(id).replace(/\./g,'').replace(',','.'); var n=parseFloat(v); return isFinite(n)?n:0; }
+window.movCalc=function(){
+  var a=_n('mv-sde'), b=(document.getElementById('mv-dis')||{}).value==='sim' && _n('mv-sdis')>0 ? _n('mv-sdis') : _n('mv-spara');
+  var el=document.getElementById('mv-calc'); if(!el) return;
+  var bx=document.getElementById('mv-sdis-box'); if(bx) bx.style.display=((document.getElementById('mv-dis')||{}).value==='sim')?'':'none';
+  el.innerHTML=(a>0&&b>0) ? 'Diferença salarial: <b>'+(b>=a?'+':'')+fmtR$(b-a)+'</b> · <b>'+((b/a-1)*100>=0?'+':'')+((b/a-1)*100).toFixed(2).replace('.',',')+'%</b>' : 'Preencha o salário atual e o proposto para ver a diferença.';
+};
+function campoMov(id, rot, val, tipo, extra){
+  return '<div class="fld"><label>'+rot+'</label><input type="'+(tipo||'text')+'" id="'+id+'" value="'+esc(val==null?'':val)+'"'+(extra||'')+'></div>';
+}
+window.abrirMov=function(id){
+  if(!ehRH){ alert('Só o RH abre movimentação de pessoal.'); return; }
+  var m=id?movs.filter(function(x){ return x.firestoreId===id; })[0]:null; m=m||{};
+  var dl='<datalist id="mv-tipos">'+MOV_TIPOS.map(function(t){ return '<option value="'+esc(t)+'">'; }).join('')+'</datalist>';
+  modal({ titulo:id?'Corrigir movimentação':'Nova movimentação de pessoal', wide:true,
+    sub:'Ficha individual para análise e aprovação da diretoria',
+    body:(m.motivoDevolucao&&m.status==='devolvido'?'<div class="alert a-info">↩ Devolvida pela diretoria: '+esc(m.motivoDevolucao)+'</div>':'')
+      + '<div class="mv-form">'
+      + '<div class="mv-sec">Empregado</div>'
+      + '<div class="mv-g2">'+campoMov('mv-emp','Nome do empregado',m.empregado)+campoMov('mv-adm','Data de admissão',_d10(m.admissao),'date')+'</div>'
+      + '<div class="mv-sec">De (atual) → Para (proposto)</div>'
+      + '<div class="mv-g2">'+campoMov('mv-setde','Setor atual',m.setorDe)+campoMov('mv-setpara','Setor proposto',m.setorPara,'text',' placeholder="igual ao atual se não muda"')+'</div>'
+      + '<div class="mv-g2">'+campoMov('mv-cgde','Cargo atual',m.cargoDe)+campoMov('mv-cgpara','Cargo proposto',m.cargoPara,'text',' placeholder="igual ao atual se não muda"')+'</div>'
+      + '<div class="mv-g2">'+campoMov('mv-sde','Salário base atual (R$)',m.salarioDe||'','number',' step="0.01" min="0" oninput="movCalc()"')
+      +   campoMov('mv-spara','Salário base proposto (R$)',m.salarioPara||'','number',' step="0.01" min="0" oninput="movCalc()"')+'</div>'
+      + '<div class="mv-g2"><div class="fld"><label>Dissídio será aplicado?</label><select id="mv-dis" onchange="movCalc()"><option value="nao"'+(m.dissidio?'':' selected')+'>Não</option><option value="sim"'+(m.dissidio?' selected':'')+'>Sim</option></select></div>'
+      +   '<div id="mv-sdis-box">'+campoMov('mv-sdis','Salário com dissídio (R$)',m.salarioDissidio||'','number',' step="0.01" min="0" oninput="movCalc()"')+'</div></div>'
+      + '<div class="mv-calc" id="mv-calc"></div>'
+      + '<div class="mv-g2">'+campoMov('mv-jde','Jornada atual',m.jornadaDe,'text',' placeholder="ex.: 7h40 às 17h28"')+campoMov('mv-jpara','Jornada proposta',m.jornadaPara)+'</div>'
+      + '<div class="mv-sec">Histórico e data</div>'
+      + '<div class="mv-g3">'+campoMov('mv-ult','Última movimentação',m.ultimaMov,'text',' placeholder="ex.: Dissídio"')+campoMov('mv-dult','Data da última movimentação',_d10(m.dataUltimaMov),'date')
+      +   campoMov('mv-dprev','Data prevista da movimentação',_d10(m.dataPrevista),'date')+'</div>'
+      + '<div class="mv-g2">'+campoMov('mv-tipo','Tipo de movimentação',m.tipoMov,'text',' list="mv-tipos" placeholder="Promoção, Mudança de função…"')+'<div></div></div>'+dl
+      + '<div class="fld"><label>Justificativa da movimentação</label><textarea id="mv-just" maxlength="600">'+esc(m.justificativa||'')+'</textarea></div>'
+      + '<div class="fld"><label>Observações do RH</label><textarea id="mv-obs" maxlength="800">'+esc(m.obsRH||'')+'</textarea></div>'
+      + '<div class="alert a-info" style="font-size:12px">Depois de assinada pela diretoria, a ficha e a carta de reconhecimento saem prontas para imprimir, já assinadas. Salário só a diretoria e o RH veem.</div>'
+      + '</div>',
+    ok:id?'Reenviar para assinatura':'Enviar para assinatura',
+    onOk:function(){
+      var dados={
+        empregado:_v('mv-emp'), admissao:_v('mv-adm'),
+        setorDe:_v('mv-setde'), setorPara:_v('mv-setpara')||_v('mv-setde'),
+        cargoDe:_v('mv-cgde'), cargoPara:_v('mv-cgpara')||_v('mv-cgde'),
+        salarioDe:_n('mv-sde'), salarioPara:_n('mv-spara'),
+        dissidio:_v('mv-dis')==='sim', salarioDissidio:_v('mv-dis')==='sim'?_n('mv-sdis'):0,
+        jornadaDe:_v('mv-jde'), jornadaPara:_v('mv-jpara')||_v('mv-jde'),
+        ultimaMov:_v('mv-ult'), dataUltimaMov:_v('mv-dult'), dataPrevista:_v('mv-dprev'),
+        tipoMov:_v('mv-tipo'), justificativa:_v('mv-just'), obsRH:_v('mv-obs'), status:'pendente'
+      };
+      var falta=[];
+      if(!dados.empregado) falta.push('nome do empregado'); if(!dados.cargoDe) falta.push('cargo atual'); if(!dados.setorDe) falta.push('setor atual');
+      if(!dados.dataPrevista) falta.push('data prevista'); if(!dados.tipoMov) falta.push('tipo de movimentação'); if(!dados.justificativa) falta.push('justificativa');
+      if(falta.length){ alert('Falta preencher: '+falta.join(', ')+'.'); return false; }
+      var pr;
+      if(id){
+        dados.reenviadoEm=agora(); dados.reenviadoPor=sessaoEmail;
+        pr=updateDoc(doc(dbC,'rhMovimentacoes',id), dados);
+      }else{
+        dados.criadoPor=sessaoEmail; dados.criadoNome=sessaoNome; dados.criadoEm=agora();
+        pr=addDoc(collection(dbC,'rhMovimentacoes'), dados);
+      }
+      pr.then(function(){ toastMov(id?'Movimentação reenviada para assinatura.':'Movimentação enviada para assinatura.'); })
+        .catch(function(e){ console.error('movimentação:',e);
+          alert('Não foi possível salvar: '+(e.code||e.message)+(e.code==='permission-denied'?'\n\nConfira se a sua conta tem a chave RH (movimentações) e se a regra rhMovimentacoes está publicada.':'')); });
+    }
+  });
+  movCalc();
+};
+function toastMov(t){ try{ var d=document.createElement('div'); d.className='mv-toast'; d.textContent=t; document.body.appendChild(d); setTimeout(function(){ d.remove(); },3200); }catch(e){} }
+
+/* ---- detalhe (a ficha na tela) ---- */
+function linhasFicha(m, imp){
+  var dif=movDif(m);
+  function L(r, de, para, cls){ return '<tr><th>'+r+'</th><td>'+(de==null?'':de)+'</td><td'+(cls?' class="'+cls+'"':'')+'>'+(para==null?'':para)+'</td></tr>'; }
+  function Lw(r, v){ return '<tr><th>'+r+'</th><td colspan="2" class="mv-esq">'+v+'</td></tr>'; }
+  return '<tr class="mv-emp"><th>Empregado</th><td colspan="2"><b>'+esc(m.empregado||'')+'</b></td></tr>'
+    + Lw('Data de admissão', esc(dataCurta(m.admissao)))
+    + L('Setor', esc(m.setorDe||''), esc(m.setorPara||''))
+    + L('Cargo', esc(m.cargoDe||''), esc(m.cargoPara||''))
+    + L('Salário base', num(m.salarioDe)?fmtR$(m.salarioDe):'', num(m.salarioPara)?'<b>'+fmtR$(m.salarioPara)+'</b>':'', 'mv-c-azul')
+    + L('Dissídio será aplicado?', '', m.dissidio?'SIM':'NÃO')
+    + L('Salário com dissídio', '', m.dissidio&&num(m.salarioDissidio)?fmtR$(m.salarioDissidio):'', 'mv-c-amar')
+    + L('Jornada', esc(m.jornadaDe||''), esc(m.jornadaPara||''))
+    + L('Última movimentação', esc(m.ultimaMov||''), '')
+    + L('Data da última movimentação', m.dataUltimaMov?esc(dataCurta(m.dataUltimaMov)):'', '')
+    + L('Data prevista da movimentação', '', esc(dataCurta(m.dataPrevista)))
+    + L('Diferença salarial', '', dif?fmtR$(dif.r):'', 'mv-c-verde')
+    + L('% de alteração salarial', '', dif?dif.p.toFixed(2).replace('.',',')+'%':'', 'mv-c-verde')
+    + L('Tipo de movimentação', '', esc(m.tipoMov||''))
+    + Lw('Justificativa da movimentação', esc(m.justificativa||''))
+    + Lw('Observações RH', esc(m.obsRH||''));
+}
+window.verMov=function(id){
+  var m=movs.filter(function(x){ return x.firestoreId===id; })[0]; if(!m) return;
+  var st=m.status||'pendente';
+  modal({ titulo:esc(m.empregado||'Movimentação'), wide:true, sub:'Movimentação de pessoal · '+esc(ROT_ST[st]||st),
+    body:'<table class="mv-ficha"><thead><tr><th>Informação</th><th>De (atual)</th><th>Para (proposto)</th></tr></thead><tbody>'+linhasFicha(m)+'</tbody></table>'
+      + (st==='aprovado'?'<div class="alert a-ok" style="margin-top:12px">✓ Assinada por '+esc(m.aprovadoNome||m.aprovadoPor||'')+' em '+esc(dataBR(m.aprovadoEm))+' às '+esc(horaBR(m.aprovadoEm))+' · código <b>'+esc(m.codigo||'')+'</b>'+(m.obsAprovacao?'<br>Diretoria: '+esc(m.obsAprovacao):'')+'</div>':'')
+      + (st==='recusado'?'<div class="alert a-warn" style="margin-top:12px">Recusada: '+esc(m.motivoRecusa||'')+'</div>':'')
+      + (st==='devolvido'?'<div class="alert a-info" style="margin-top:12px">↩ Devolvida: '+esc(m.motivoDevolucao||'')+'</div>':'')
+      + '<div class="doc-meta" style="margin-top:10px">Pedida por '+esc(m.criadoNome||m.criadoPor||'')+' em '+esc(dataBR(m.criadoEm))+' às '+esc(horaBR(m.criadoEm))+'</div>',
+    extra:'<span style="margin-right:auto;display:flex;gap:6px;flex-wrap:wrap">'+movAcoes(m).replace(/onclick="/g,'onclick="fecharModal();')+'</span>'
+  });
+};
+
+/* ---- diretoria: assinar, devolver, recusar (o salário não muda aqui) ---- */
+window.assinarMov=function(id){
+  if(!podeAprovar){ alert('Só a diretoria assina.'); return; }
+  var m=movs.filter(function(x){ return x.firestoreId===id; })[0]; if(!m || (m.status||'pendente')!=='pendente') return;
+  var dif=movDif(m);
+  modal({ titulo:'Assinar movimentação', sub:esc(m.empregado||''),
+    body:'<div class="alert a-info">Ao assinar, a ficha e a carta de reconhecimento saem prontas, com a sua assinatura e o código de verificação.</div>'
+      + '<div class="card" style="margin-bottom:12px"><div class="doc-desc"><b>'+esc(m.tipoMov||'')+'</b>'+(movResumo(m)?' · '+movResumo(m):'')+'</div>'
+      + (movSalFinal(m)>0?'<div class="doc-val" style="margin-top:8px">'+fmtR$(movSalFinal(m))+'</div>':'')
+      + (dif?'<div class="mv-dif'+(dif.r<0?' neg':'')+'">'+(dif.r>=0?'+':'')+fmtR$(dif.r)+' · '+(dif.p>=0?'+':'')+dif.p.toFixed(2).replace('.',',')+'% sobre '+fmtR$(m.salarioDe)+'</div>':'')
+      + '<div class="doc-meta">A partir de '+esc(dataCurta(m.dataPrevista))+'</div></div>'
+      + '<div class="alert a-warn" style="font-size:12px">Salário ou dado errado? Use Devolver: o RH corrige e manda de novo.</div>'
+      + '<div class="fld"><label>Observações do diretor</label><input type="text" id="mv-aobs" maxlength="200" placeholder="opcional; sai impressa na ficha"></div>',
+    ok:'Assinar',
+    onOk:function(){
+      var dados={ status:'aprovado', codigo:novoCodigoRH(), obsAprovacao:_v('mv-aobs'), salarioAprovado:movSalFinal(m),
+                  aprovadoPor:sessaoEmail, aprovadoNome:sessaoNome, aprovadoEm:agora() };
+      updateDoc(doc(dbC,'rhMovimentacoes',id), dados)
+        .then(function(){ toastMov('Assinada. A ficha e a carta já podem ser impressas.'); })
+        .catch(function(e){ console.error('assinar movimentação:',e); alert('Não foi possível assinar: '+(e.code||e.message)); });
+    }
+  });
+};
+function motivoMov(id, titulo, ok, campos, aviso){
+  var m=movs.filter(function(x){ return x.firestoreId===id; })[0]; if(!m) return;
+  modal({ titulo:titulo, sub:esc(m.empregado||''), perigo:ok==='Recusar'?1:0,
+    body:(aviso?'<div class="alert a-info">'+aviso+'</div>':'')+'<div class="fld"><label>Motivo</label><input type="text" id="mv-mot" maxlength="200"></div>',
+    ok:ok,
+    onOk:function(){ var mt=_v('mv-mot'); if(!mt){ alert('Informe o motivo: o RH precisa saber o porquê.'); return false; }
+      updateDoc(doc(dbC,'rhMovimentacoes',id), campos(mt))
+        .catch(function(e){ console.error(titulo,e); alert('Não foi possível gravar: '+(e.code||e.message)); }); } });
+}
+window.devolverMov=function(id){ if(!podeAprovar) return;
+  motivoMov(id,'Devolver para o RH','Devolver',function(mt){ return { status:'devolvido', motivoDevolucao:mt, devolvidoPor:sessaoEmail, devolvidoNome:sessaoNome, devolvidoEm:agora() }; },
+    'Volta para o RH corrigir e reenviar.'); };
+window.cancelarMov=function(id){ if(!ehRH) return;
+  motivoMov(id,'Cancelar movimentação','Cancelar pedido',function(mt){ return { status:'cancelado', motivoCancelamento:mt, canceladoPor:sessaoEmail, canceladoEm:agora() }; },
+    'O pedido sai da fila da diretoria e fica no histórico como cancelado.'); };
+window.recusarMov=function(id){ if(!podeAprovar) return;
+  motivoMov(id,'Recusar movimentação','Recusar',function(mt){ return { status:'recusado', motivoRecusa:mt, recusadoPor:sessaoEmail, recusadoNome:sessaoNome, recusadoEm:agora() }; },
+    'A movimentação continua no histórico, marcada como recusada.'); };
+
+/* ---- impressão: ficha e carta ---- */
+var EMP_LINHA='Panificadora Monte Castelo Ltda · CNPJ 01.052.266/0001-40';
+function rodapeMov(m){
+  var dia=dataBR(m.aprovadoEm), hora=horaBR(m.aprovadoEm);
+  var ass=assinanteDe(m.aprovadoPor, m.aprovadoNome);
+  return '<div class="p-rodape"><div>Documento gerado pelo sistema Monte Castelo. Assinado por '+esc(ass.nome)
+    +' em '+esc(dia)+(hora?' às '+esc(hora):'')+'.<br>Confira a autenticidade pelo código ao lado, no app de Autorizações (Verificar código).</div>'
+    +'<div class="p-cod">'+esc(m.codigo||'')+'</div></div>';
+}
+function folhaMov(m){
+  var ass=assinanteDe(m.aprovadoPor, m.aprovadoNome);
+  return '<div class="mvp-ficha">'
+    + '<div class="mvp-tit"><b>MOVIMENTAÇÃO INTERNA: DE → PARA</b><span>Ficha individual para análise e aprovação da Diretoria</span></div>'
+    + '<table class="mvp-tab"><thead><tr><th>INFORMAÇÃO</th><th>DE · ATUAL</th><th>PARA · PROPOSTO</th></tr></thead><tbody>'+linhasFicha(m, true)+'</tbody></table>'
+    + '<div class="mvp-ap">APROVAÇÃO DA DIRETORIA</div>'
+    + '<table class="mvp-tab mvp-tab2"><tbody>'
+    +   '<tr><th>Decisão</th><td>Aprovada</td></tr>'
+    +   '<tr><th>Salário aprovado</th><td>'+(num(m.salarioAprovado||movSalFinal(m))?fmtR$(num(m.salarioAprovado||movSalFinal(m))):'')+'</td></tr>'
+    +   '<tr><th>Observações do Diretor</th><td class="mvp-alto">'+esc(m.obsAprovacao||'')+'</td></tr>'
+    +   '<tr><th>Diretor</th><td><span class="mvp-firma">'+esc(ass.nome)+'</span><span class="mvp-nome">'+esc(ass.nome)+' · '+esc(ass.cargo)+'</span></td></tr>'
+    +   '<tr><th>Data</th><td>'+esc(dataBR(m.aprovadoEm))+' às '+esc(horaBR(m.aprovadoEm))+'</td></tr>'
+    + '</tbody></table>'
+    + rodapeMov(m) + '</div>';
+}
+/* A carta segue o modelo da Karine (Willian_Modelo_de_Carta_de_Movimentação). Só a frase
+   do que muda se adapta: aumento e cargo novo, só aumento, só cargo, só setor. */
+function fraseMov(m){
+  var sal=movSalFinal(m), aum=sal>0 && sal>num(m.salarioDe), sal2=sal>0 && sal!==num(m.salarioDe),
+      cg=m.cargoPara && m.cargoPara!==m.cargoDe, se=m.setorPara && m.setorPara!==m.setorDe;
+  var ini='A partir de '+esc(dataCurta(m.dataPrevista))+', ', B=function(t){ return '<b><i>'+t+'</i></b>'; };
+  var eq=se?', na equipe de '+B(esc(m.setorPara)):'';
+  if(sal2 && cg) return ini+'você passa a receber a '+(aum?'promoção salarial':'remuneração')+' para '+B(fmtR$(sal))+' e o novo cargo: '+B(esc(m.cargoPara))+eq+'.';
+  if(sal2) return ini+'você passa a receber a '+(aum?'promoção salarial':'remuneração')+' para '+B(fmtR$(sal))+eq+'.';
+  if(cg) return ini+'você assume o novo cargo: '+B(esc(m.cargoPara))+eq+'.';
+  if(se) return ini+'você passa a fazer parte da equipe de '+B(esc(m.setorPara))+'.';
+  return ini+'passa a valer a sua movimentação: '+B(esc(m.tipoMov||''))+'.';
+}
+function cartaMov(m){
+  var ass=assinanteDe(m.aprovadoPor, m.aprovadoNome), A=function(t){ return '<b class="mvc-a">'+t+'</b>'; };
+  return '<div class="mvc">'
+    + '<img class="mvc-topo" src="img/carta-valores.jpg" alt="Nossos Valores">'
+    + '<div class="mvc-tit">⭐ CARTA DE RECONHECIMENTO E VALORIZAÇÃO</div>'
+    + '<p>'+A('Olá, '+esc(m.empregado||''))+'</p>'
+    + '<p>Hoje queremos entregar a você algo que vai além de uma carta. Queremos registrar um momento importante da sua trajetória na '+A('Monte Castelo')+'.</p>'
+    + '<p>Esta mudança representa '+A('reconhecimento pelo seu trabalho, pela sua dedicação, pelo seu comprometimento e pela evolução que você vem construindo todos os dias.')+'</p>'
+    + '<p>Sabemos que cada conquista é feita de pequenos passos: aprendizados, desafios superados, responsabilidades assumidas, atitudes que fazem a diferença e, principalmente, vontade de crescer.</p>'
+    + '<p>E nós reconhecemos esses passos.</p>'
+    + '<p>'+A('⭐ Talentos MC · Reconhecimento e identificação de potenciais')+'</p>'
+    + '<p>O '+A('Talentos MC')+' representa o nosso compromisso em reconhecer pessoas que demonstram potencial, dedicação e vontade de evoluir.</p>'
+    + '<p>Acreditamos que talentos não estão apenas nos cargos que ocupamos, mas principalmente nas '+A('atitudes, na forma como fazemos nosso trabalho e na capacidade de aprender, contribuir e crescer junto com a empresa.')+'</p>'
+    + '<p>'+fraseMov(m)+'</p>'
+    + '<p>Essa mudança representa um novo passo na sua jornada e demonstra a confiança que temos em seu trabalho e em seu potencial.</p>'
+    + '<p>Que este novo desafio seja também uma oportunidade para você continuar aprendendo, desenvolvendo novas habilidades e conquistando novos espaços.</p>'
+    + '<p>Leve consigo os nossos valores: '+A('Respeito, Honestidade, Comprometimento, Qualidade, Organização, Rentabilidade e Empatia')+', pois são eles que fortalecem a nossa cultura e tornam cada conquista ainda mais significativa.</p>'
+    + '<p>Acreditamos que o '+A('crescimento da empresa acontece quando as pessoas também têm espaço para crescer.')+'</p>'
+    + '<p>Por isso, hoje celebramos não apenas uma mudança de cargo ou salarial. Celebramos: a sua evolução, o seu potencial e mais um capítulo da sua história conosco.</p>'
+    + '<p>'+A('💙 Parabéns por esta conquista!')+'</p>'
+    + '<p>Com carinho e reconhecimento,</p>'
+    + '<div class="mvc-ass"><div class="mvc-firma">'+esc(ass.nome)+'</div><div class="mvc-linha"></div>'
+    +   '<div class="mvc-nome">'+esc(ass.nome)+'</div><div class="mvc-cargo">'+esc(ass.cargo)+' · Monte Castelo</div></div>'
+    + '<p class="mvc-mc">'+A('MONTE CASTELO')+'<br>'+A('MC Carreira | ⭐ Talentos MC')+'</p>'
+    + '<div class="mvc-logos"><img src="img/talentos-mc.png" alt="Talentos MC"><img src="img/mc-carreira.png" alt="MC Carreira"></div>'
+    + rodapeMov(m) + '</div>';
+}
+window.imprimirMov=function(id, qual){
+  var m=movs.filter(function(x){ return x.firestoreId===id; })[0]; if(!m) return;
+  if(m.status!=='aprovado'){ alert('Só movimentação assinada sai impressa.'); return; }
+  var imp=document.getElementById('imp');
+  imp.innerHTML=(qual==='carta')?cartaMov(m):folhaMov(m);
+  window.scrollTo(0,0);
+  /* a carta tem imagens: espera elas carregarem (com limite) antes de abrir a impressão */
+  var imgs=[].slice.call(imp.querySelectorAll('img')).filter(function(i){ return !i.complete; });
+  if(!imgs.length){ imprimirComFonte(); return; }
+  var faltam=imgs.length, foi=false; function pronto(){ if(foi) return; if(--faltam<=0){ foi=true; imprimirComFonte(); } }
+  imgs.forEach(function(i){ i.onload=pronto; i.onerror=pronto; });
+  setTimeout(function(){ if(!foi){ foi=true; imprimirComFonte(); } }, 4000);
+};
+
 /* ===== GUIA DO APP =====
    Passo a passo de cada tela. Mudou uma tela? Atualize também a seção dela aqui. */
-var GUIA_SECOES=[["g1", "Para que serve"], ["g2", "Pedir uma autorização"], ["g3", "Minhas solicitações"], ["g4", "Para assinar (diretoria)"], ["g5", "Financeiro"], ["g6", "Achar uma autorização"], ["g7", "Aviso ⚠ e Para fazer hoje"], ["g8", "Celular"]];
-var GUIA_HTML="<section class=\"gu-sec\" id=\"g1\"><h2>1. Para que serve</h2><p>O app de Autorizações é onde se pede e se assina tudo o que precisa do ok da diretoria: compras, serviços, Pix, equipamento novo para cliente e crédito de cliente. Cada autorização assinada ganha um <b>código de verificação</b> (ex.: MC-2612-AB3D) que sai impresso no documento.</p>\n<p>Pedidos do app de <b>Peças</b>, do <b>Manut. Comodato</b> e do <b>Comercial</b> (crédito) chegam aqui sozinhos, marcados com a origem.</p></section><section class=\"gu-sec\" id=\"g2\"><h2>2. Pedir uma autorização</h2><ul><li>Clique em <b>+ Nova solicitação</b> (no celular, o + flutuante).</li>\n<li>Escolha o <b>tipo</b>. Na Autorização de Compra preencha o fornecedor (o app completa pelo cadastro ou pelo CNPJ) e os itens: o total sai da soma das linhas.</li>\n<li>Marque <b>Pix Comprovante</b> quando o pagamento for por Pix (informe a chave) ou <b>Boleto à vista</b> quando o boleto vence no dia.</li>\n<li>Anexe orçamento, boleto ou nota (até 5 arquivos; ficam 90 dias).</li></ul></section><section class=\"gu-sec\" id=\"g3\"><h2>3. Minhas solicitações</h2><p>Tudo o que você pediu (últimos 90 dias), com a situação: <b>pendente</b>, <b>aprovada</b>, <b>recusada</b>, <b>devolvida</b> ou <b>cancelada</b>.</p>\n<p>Se a diretoria <b>devolver</b>, aparece o motivo e o botão <b>✎ Corrigir e reenviar</b>.</p></section><section class=\"gu-sec\" id=\"g4\"><h2>4. Para assinar (diretoria)</h2><ul><li><b>Assinar</b>: gera o código e libera o pedido (no Peças e no Comodato, o pedido de lá anda junto).</li>\n<li><b>↩ Devolver</b>: volta para quem pediu (ou para o financeiro, no caso do Peças) corrigir.</li>\n<li><b>✕ Recusar</b>: encerra, com o motivo.</li>\n<li><b>↺ Reabrir e editar</b>: corrige uma já assinada (o código antigo deixa de valer).</li></ul></section><section class=\"gu-sec\" id=\"g5\"><h2>5. Financeiro</h2><ul><li><b>Todas</b>: o histórico completo, com filtros de situação, setor, tipo e pagamento, e exportação em CSV.</li>\n<li><b>Confirmar Pix efetuado</b> nas autorizações Pix assinadas; <b>✓ Dar baixa — pago</b> nas que não são Pix (boleto, faturado).</li>\n<li><b>Crédito de clientes</b>: pedidos do App Comercial para autorizar ou negar.</li>\n<li><b>Verificar código</b>: confere um documento impresso.</li></ul></section><section class=\"gu-sec\" id=\"g6\"><h2>6. Achar uma autorização</h2><p>Em todas as listas:</p>\n<ul><li><b>Buscar por palavra</b>: digite qualquer parte do título, fornecedor, CNPJ, item, código, setor, quem pediu ou valor. Com duas palavras, aparecem só as que têm as duas. Acento não importa.</li>\n<li><b>Ordenar</b>: no modo <b>Lista</b>, clique no nome da coluna (Situação, Título, Tipo, Setor, Pedido por, Pedido em, Até, Pagamento, Valor). Clicar de novo inverte; na terceira volta à ordem normal. Em <b>Cartões</b> (e no celular), use a caixa de ordem ao lado da busca.</li>\n<li><b>Filtrar por coluna</b>: o <b>▾</b> ao lado do nome da coluna abre as opções daquela coluna (marque um ou vários setores, tipos, pessoas, formas de pagamento; datas de/até; valor mínimo e máximo). Em Cartões, use o botão <b>Filtrar</b>.</li>\n<li>Os filtros ligados aparecem em etiquetas acima da lista: o <b>×</b> tira um, <b>Limpar tudo</b> tira todos.</li>\n<li><b>Ver em Cartões ou Lista</b> e <b>Mostrar mais</b> no fim (60 de cada vez).</li></ul>\n<div class=\"gu-dica\">A busca e os filtros valem só na tela em que você está. A ordem escolhida fica guardada para as próximas vezes.</div></section><section class=\"gu-sec\" id=\"g7\"><h2>7. Aviso ⚠ e Para fazer hoje</h2><p>O ⚠ do topo e o “Para fazer hoje” da tela inicial mostram o que depende de você: autorizações para assinar (vermelho se o prazo venceu), Pix a pagar, boletos à vista sem baixa, créditos de cliente e devolvidas para corrigir. Clique para ir direto.</p>\n<p>Se aparecer que algo <b>não carregou</b>, feche a aba e abra de novo (ou Ctrl+Shift+R).</p></section><section class=\"gu-sec\" id=\"g8\"><h2>8. Celular</h2><p>Bolinha da conta no canto (claro/escuro, Guia do app, lista de apps e Sair), barra de baixo com as telas principais e <b>Mais</b> com as outras. A lista no celular é sempre em cartões, com busca, ordem e Filtrar no topo.</p></section>";
+var GUIA_SECOES=[["g1", "Para que serve"], ["g2", "Pedir uma autorização"], ["g3", "Minhas solicitações"], ["g4", "Para assinar (diretoria)"], ["g5", "Financeiro"], ["g6", "Achar uma autorização"], ["g7", "Aviso ⚠ e Para fazer hoje"], ["g8", "Celular"], ["g9", "Movimentações de pessoal (RH)"]];
+var GUIA_HTML="<section class=\"gu-sec\" id=\"g1\"><h2>1. Para que serve</h2><p>O app de Autorizações é onde se pede e se assina tudo o que precisa do ok da diretoria: compras, serviços, Pix, equipamento novo para cliente e crédito de cliente. Cada autorização assinada ganha um <b>código de verificação</b> (ex.: MC-2612-AB3D) que sai impresso no documento.</p>\n<p>Pedidos do app de <b>Peças</b>, do <b>Manut. Comodato</b> e do <b>Comercial</b> (crédito) chegam aqui sozinhos, marcados com a origem.</p></section><section class=\"gu-sec\" id=\"g2\"><h2>2. Pedir uma autorização</h2><ul><li>Clique em <b>+ Nova solicitação</b> (no celular, o + flutuante).</li>\n<li>Escolha o <b>tipo</b>. Na Autorização de Compra preencha o fornecedor (o app completa pelo cadastro ou pelo CNPJ) e os itens: o total sai da soma das linhas.</li>\n<li>Marque <b>Pix Comprovante</b> quando o pagamento for por Pix (informe a chave) ou <b>Boleto à vista</b> quando o boleto vence no dia.</li>\n<li>Anexe orçamento, boleto ou nota (até 5 arquivos; ficam 90 dias).</li></ul></section><section class=\"gu-sec\" id=\"g3\"><h2>3. Minhas solicitações</h2><p>Tudo o que você pediu (últimos 90 dias), com a situação: <b>pendente</b>, <b>aprovada</b>, <b>recusada</b>, <b>devolvida</b> ou <b>cancelada</b>.</p>\n<p>Se a diretoria <b>devolver</b>, aparece o motivo e o botão <b>✎ Corrigir e reenviar</b>.</p></section><section class=\"gu-sec\" id=\"g4\"><h2>4. Para assinar (diretoria)</h2><ul><li><b>Assinar</b>: gera o código e libera o pedido (no Peças e no Comodato, o pedido de lá anda junto).</li>\n<li><b>↩ Devolver</b>: volta para quem pediu (ou para o financeiro, no caso do Peças) corrigir.</li>\n<li><b>✕ Recusar</b>: encerra, com o motivo.</li>\n<li><b>↺ Reabrir e editar</b>: corrige uma já assinada (o código antigo deixa de valer).</li></ul></section><section class=\"gu-sec\" id=\"g5\"><h2>5. Financeiro</h2><ul><li><b>Todas</b>: o histórico completo, com filtros de situação, setor, tipo e pagamento, e exportação em CSV.</li>\n<li><b>Confirmar Pix efetuado</b> nas autorizações Pix assinadas; <b>✓ Dar baixa — pago</b> nas que não são Pix (boleto, faturado).</li>\n<li><b>Crédito de clientes</b>: pedidos do App Comercial para autorizar ou negar.</li>\n<li><b>Verificar código</b>: confere um documento impresso.</li></ul>\n<div class=\"gu-dica\">Quem tem só a chave <b>Consulta</b> (ex.: assistente da diretoria) vê a tela <b>Todas</b> com as autorizações de todos os setores e usa o <b>Verificar código</b>, mas não assina, não confirma Pix, não dá baixa e não decide crédito. Movimentações de pessoal (RH) não aparecem para ele.</div></section><section class=\"gu-sec\" id=\"g6\"><h2>6. Achar uma autorização</h2><p>Em todas as listas:</p>\n<ul><li><b>Buscar por palavra</b>: digite qualquer parte do título, fornecedor, CNPJ, item, código, setor, quem pediu ou valor. Com duas palavras, aparecem só as que têm as duas. Acento não importa.</li>\n<li><b>Ordenar</b>: no modo <b>Lista</b>, clique no nome da coluna (Situação, Título, Tipo, Setor, Pedido por, Pedido em, Até, Pagamento, Valor). Clicar de novo inverte; na terceira volta à ordem normal. Em <b>Cartões</b> (e no celular), use a caixa de ordem ao lado da busca.</li>\n<li><b>Filtrar por coluna</b>: o <b>▾</b> ao lado do nome da coluna abre as opções daquela coluna (marque um ou vários setores, tipos, pessoas, formas de pagamento; datas de/até; valor mínimo e máximo). Em Cartões, use o botão <b>Filtrar</b>.</li>\n<li>Os filtros ligados aparecem em etiquetas acima da lista: o <b>×</b> tira um, <b>Limpar tudo</b> tira todos.</li>\n<li><b>Ver em Cartões ou Lista</b> e <b>Mostrar mais</b> no fim (60 de cada vez).</li></ul>\n<div class=\"gu-dica\">A busca e os filtros valem só na tela em que você está. A ordem escolhida fica guardada para as próximas vezes.</div></section><section class=\"gu-sec\" id=\"g7\"><h2>7. Aviso ⚠ e Para fazer hoje</h2><p>O ⚠ do topo e o “Para fazer hoje” da tela inicial mostram o que depende de você: autorizações para assinar (vermelho se o prazo venceu), Pix a pagar, boletos à vista sem baixa, créditos de cliente e devolvidas para corrigir. Clique para ir direto.</p>\n<p>Se aparecer que algo <b>não carregou</b>, feche a aba e abra de novo (ou Ctrl+Shift+R).</p></section><section class=\"gu-sec\" id=\"g8\"><h2>8. Celular</h2><p>Bolinha da conta no canto (claro/escuro, Guia do app, lista de apps e Sair), barra de baixo com as telas principais e <b>Mais</b> com as outras. A lista no celular é sempre em cartões, com busca, ordem e Filtrar no topo.</p></section><section class=\"gu-sec\" id=\"g9\"><h2>9. Movimentações de pessoal (RH)</h2><p>Substitui a planilha “Movimentação interna De → Para” impressa. O RH preenche a ficha aqui, a diretoria assina e saem prontas a <b>ficha</b> e a <b>carta de reconhecimento</b>, as duas já assinadas e com código <b>RH-AAMM-XXXX</b>.</p><p><b>Quem vê:</b> só o RH (chave “RH: movimentações” no app Gestão, em Acessos) e a diretoria. O financeiro não vê, porque a ficha tem salário.</p><ul><li><b>RH:</b> menu <b>Movimentações de pessoal</b> › <b>+ Nova movimentação</b>. Preencha o De (atual) e o Para (proposto): setor, cargo, salário, dissídio, jornada, data prevista, tipo e justificativa. A diferença e o % aparecem sozinhos. Setor ou cargo que não muda pode ficar em branco no Para.</li><li><b>Diretoria:</b> as movimentações aparecem no topo de <b>Para assinar</b>. Abra para ver a ficha inteira. <b>Assinar</b> não deixa mudar o salário: se algo está errado, use <b>↩ Devolver</b> com o motivo, ou <b>✕ Recusar</b>.</li><li><b>Devolvida:</b> volta para o RH com o motivo; <b>✎ Corrigir e reenviar</b> manda de novo para assinatura.</li><li><b>Assinada:</b> botões <b>⎙ Ficha</b> e <b>⎙ Carta</b>. Saem com o nome, o cargo e a assinatura de quem aprovou (João ou Jonathan), a data e o código.</li></ul><p><b>A carta se adapta</b> ao que mudou: aumento e cargo novo, só aumento, só cargo ou só setor. Com dissídio marcado, a carta usa o salário com dissídio. O resto do texto é o modelo do RH.</p><div class=\"gu-dica\">Para conferir uma folha impressa, digite o código RH em <b>Verificar código</b> (só RH e diretoria conseguem).</div></section>";
 function renderGuia(){
   var txt=document.getElementById('gu-txt');
-  if(txt && !txt.innerHTML) txt.innerHTML='<div class="gu-topo"><b>Guia do app de Autorizações</b><div class="mini">Passo a passo · versão de 02/12/2026</div></div>'+GUIA_HTML;
+  if(txt && !txt.innerHTML) txt.innerHTML='<div class="gu-topo"><b>Guia do app de Autorizações</b><div class="mini">Passo a passo · versão de 10/12/2026 (2)</div></div>'+GUIA_HTML;
   var ind=document.getElementById('gu-ind');
   if(ind && !ind.innerHTML) ind.innerHTML='<div class="gu-ind-t">Neste guia</div>'+GUIA_SECOES.map(function(x,i){
     return '<button class="gu-li" onclick="guiaIr(\''+x[0]+'\')"><span>'+(i+1)+'</span>'+esc(x[1])+'</button>'; }).join('');
@@ -3001,7 +3417,7 @@ window.cartaoClique=function(ev, id){
    lista não virar arquivo morto — a restrição que vale é a da consulta. */
 var LIMITE_DIAS=90;
 function dentroDaJanela(d){
-  if(ehAdmin || ehFinanceiro) return true;
+  if(veTodas) return true;
   var t=_dt(d.criadoEm);
   if(!t) return true;
   return (Date.now()-t.getTime()) <= LIMITE_DIAS*86400000;
@@ -3040,15 +3456,21 @@ function render(){
   _barraN=0; _baseDocs=[];
   try{ renderAvisos(); renderHome(); }catch(e){ console.error('tela inicial/avisos:', e); }
   document.querySelectorAll('.aprova-only').forEach(function(e){ e.style.display=podeAprovar?'':'none'; });
-  document.querySelectorAll('.fin-only').forEach(function(e){ e.style.display=(ehFinanceiro||ehAdmin)?'':'none'; });
+  document.querySelectorAll('.fin-only').forEach(function(e){ e.style.display=veTodas?'':'none'; });
   document.querySelectorAll('.cred-only').forEach(function(e){ e.style.display=(ehFinanceiro||ehAdmin)?'':'none'; });
   document.querySelectorAll('.admin-only').forEach(function(e){ e.style.display=ehAdmin?'':'none'; });
+  document.querySelectorAll('.mov-only').forEach(function(e){ e.style.display=podeVerMovs()?'':'none'; });
+  /* no celular, quem é só RH tem Movimentações na barra de baixo; diretoria e financeiro acham no Mais */
+  var bmv=document.querySelector('.navbtn[data-p=movs]'); if(bmv) bmv.classList.toggle('so-desk', podeAprovar||ehFinanceiro);
+  var fab=document.getElementById('fab'); if(fab){ var fm=(pagina==='movs'); fab.onclick=fm?function(){ abrirMov(); }:function(){ abrirNovo(); }; fab.classList.toggle('fab-off', fm && !ehRH); }
+
+  if(pagina==='movs') renderMovs();
 
   if(pagina==='meus'){
     var f=(document.getElementById('f-meus')||{}).value||'';
     var l=docs.filter(function(d){ return d.criadoPor===sessaoEmail
              && dentroDaJanela(d) && (!f || (d.status||'pendente')===f); });
-    var nota=(ehAdmin||ehFinanceiro) ? ''
+    var nota=veTodas ? ''
       : '<div class="doc-meta" style="margin-bottom:10px">Mostrando os últimos '+LIMITE_DIAS+' dias.</div>';
     document.getElementById('s-meus').innerHTML = aviso() + nota + listaDocs(l, false, 'Nenhuma solicitação sua nos últimos '+LIMITE_DIAS+' dias.');
   }
@@ -3057,8 +3479,8 @@ function render(){
 
   if(pagina==='fila'){
     var p=docs.filter(function(d){ return (d.status||'pendente')==='pendente'; });
-    document.getElementById('s-fila').innerHTML = aviso()
-      + listaDocs(p, true, 'Nada pendente. Tudo assinado.');
+    document.getElementById('s-fila').innerHTML = aviso() + filaMovs()
+      + listaDocs(p, true, movPend().length?'Nenhuma outra autorização pendente.':'Nada pendente. Tudo assinado.');
   }
 
   if(pagina==='credito'){
@@ -3191,7 +3613,7 @@ var erroLista='', erroTipos='';
    não usa orderBy de propósito: assim dispensa índice composto e ordenamos aqui. */
 function ouvir(){
   var col=collection(dbC,'assinaturas');
-  var q = (ehAdmin || ehFinanceiro)
+  var q = veTodas
         ? query(col, orderBy('criadoEm','desc'), limit(600))
         : query(col, where('criadoPor','==',sessaoEmail), limit(400));
 
@@ -3221,7 +3643,7 @@ onAuthStateChanged(auth, async function(u){
   if(!u){
     document.getElementById('auth').style.display='flex';
     document.getElementById('app').style.display='none';
-    ativo=false; statusVistos=null; tituloAba(0); return;
+    ativo=false; statusVistos=null; movs=[]; ehRH=false; veTodas=false; tituloAba(0); return;
   }
   sessaoEmail=u.email||'';
   var d={};
@@ -3243,6 +3665,8 @@ onAuthStateChanged(auth, async function(u){
   ehAdmin=(d.role==='admin');
   podeAprovar=(ehAdmin || d.assinaAprova===true);
   ehFinanceiro=(ehAdmin || d.assFinanceiro===true);
+  veTodas=(ehFinanceiro || d.assVeTodas===true);
+  ehRH=(ehAdmin || d.rhMov===true);
   sessaoNome=d.nome||sessaoEmail.split('@')[0];
   meuSetor=d.setor||'';
   ativo=true;
@@ -3252,7 +3676,7 @@ onAuthStateChanged(auth, async function(u){
   document.getElementById('uav').textContent=(sessaoNome[0]||'?').toUpperCase();
   document.getElementById('tm-av').textContent=(sessaoNome[0]||'?').toUpperCase();
   document.getElementById('unome').textContent=sessaoNome;
-  document.getElementById('upapel').textContent=ehAdmin?'Diretoria':(podeAprovar?'Assina':(ehFinanceiro?'Financeiro':'Solicitante'));
+  document.getElementById('upapel').textContent=ehAdmin?'Diretoria':(podeAprovar?'Assina':(ehFinanceiro?'Financeiro':(ehRH?'RH':(veTodas?'Consulta':'Solicitante'))));
 
   try{
     var pref=localStorage.getItem('mc_aut_compacto');
@@ -3261,8 +3685,8 @@ onAuthStateChanged(auth, async function(u){
   aplicaDensidade();
   pintaBotaoSom();
 
-  ouvir();
-  nav(podeAprovar?'fila':'meus');
+  ouvir(); ouvirMovs();
+  nav(paginaInicial());
 });
 </script>
 <script src="https://monte-castelo-ind.github.io/voltar.js"></script>
